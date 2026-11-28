@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      TalentMatch AI — Automated Resume Screening &amp; Job Matching Platform |
+      Amiya Krishna Chaurasiya
+    </title>
+
+    <meta
+      name="description"
+      content="Case study of TalentMatch AI, a multi-tenant resume analysis, hybrid BM25 + pgvector search, and 8-signal explainable candidate-job matching platform built with Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, Sentence Transformers, SQLAlchemy, Celery, and Redis."
+    />
+
+    <link
+      rel="canonical"
+      href="https://www.amiyakrishna.dev/projects/talentmatch-ai.html"
+    />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="TalentMatch AI — Automated Resume Screening &amp; Job Matching Platform | Amiya Krishna Chaurasiya"
+    />
+    <meta
+      property="og:description"
+      content="Case study of TalentMatch AI, a multi-tenant resume analysis, hybrid BM25 + pgvector search, and 8-signal explainable candidate-job matching platform built with Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, Sentence Transformers, SQLAlchemy, Celery, and Redis."
+    />
+    <meta
+      property="og:url"
+      content="https://www.amiyakrishna.dev/projects/talentmatch-ai.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Amiya Krishna Chaurasiya" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="TalentMatch AI — Automated Resume Screening &amp; Job Matching Platform | Amiya Krishna Chaurasiya"
+    />
+    <meta
+      name="twitter:description"
+      content="Case study of TalentMatch AI, a multi-tenant resume analysis, hybrid BM25 + pgvector search, and 8-signal explainable candidate-job matching platform built with Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, Sentence Transformers, SQLAlchemy, Celery, and Redis."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="alternate icon" href="../assets/favicon.svg" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/apple-touch-icon.png"
+    />
+
+    <!-- SoftwareApplication structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TalentMatch AI — Automated Resume Screening & Job Matching Platform",
+        "description": "Intelligent resume analysis, hybrid BM25 + pgvector semantic search, and 8-signal explainable candidate-job matching platform built with Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, Sentence Transformers, SQLAlchemy, Celery, and Redis.",
+        "url": "https://www.amiyakrishna.dev/projects/talentmatch-ai.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "codeRepository": "https://github.com/Amiya-Krishna/Automated-Resume-Screening-Tool",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.amiyakrishna.dev/#person",
+          "name": "Amiya Krishna Chaurasiya"
+        },
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.amiyakrishna.dev/#person",
+          "name": "Amiya Krishna Chaurasiya"
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+      <a href="../index.html" class="nav-logo" style="text-decoration: none"
+        >AK//DEV</a
+      >
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button
+          class="theme-btn"
+          id="theme-toggle"
+          title="Toggle theme"
+          aria-label="Toggle light and dark theme"
+        >
+          ☀️
+        </button>
+      </div>
+    </nav>
+
+    <main class="case-main">
+      <div class="case-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>→</span>
+          <a href="../index.html#projects">Projects</a>
+          <span>→</span>
+          <span aria-current="page">TalentMatch AI</span>
+        </nav>
+
+        <div class="case-status">
+          <span class="proj-status status-live"
+            >🟢 Live Demo on Vercel</span
+          >
+        </div>
+
+        <h1 class="case-title">
+          TalentMatch AI — Automated Resume Screening &amp; Job Matching
+          Platform
+        </h1>
+        <p class="case-subtitle">
+          A multi-tenant resume intelligence and candidate-job matching platform
+          combining secure PDF/DOCX/TXT ingestion, SHA-256 deduplication and
+          versioned parsing, hybrid Okapi BM25 + Sentence Transformer
+          (<code>pgvector</code> HNSW) search, an 8-signal explainable ranker,
+          skill-gap roadmaps, grounded AI coaching, CSV/PDF reports, and a
+          reproducible evaluation suite.
+        </p>
+
+        <div class="case-tags">
+          <span class="tag">Python 3.12</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">React 19</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">pgvector</span>
+          <span class="tag">Sentence Transformers</span>
+          <span class="tag">BM25</span>
+          <span class="tag">SQLAlchemy</span>
+          <span class="tag">Celery</span>
+          <span class="tag">Redis</span>
+        </div>
+
+        <div class="case-links">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Amiya-Krishna/Automated-Resume-Screening-Tool"
+            target="_blank"
+            rel="noopener"
+            aria-label="View TalentMatch AI source code on GitHub"
+            ><svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.77 10.78.57.1.78-.25.78-.55v-2.16c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.01 0 0 .96-.31 3.14 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.56.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.19 5.61.41.35.77 1.04.77 2.1v3.11c0 .3.2.66.79.55A11.53 11.53 0 0 0 23.02 11.52C23.02 5.24 18.27.5 12 .5Z"
+              />
+            </svg>
+            View Source on GitHub</a
+          >
+          <a
+            class="btn btn-outline"
+            href="https://automated-resume-screening-tool-beta.vercel.app/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open TalentMatch AI live demo"
+            >Live Demo ↗</a
+          >
+        </div>
+
+        <div class="hero-terminal" style="margin-bottom: 52px; max-width: none">
+          <div class="hero-terminal-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span
+            ><span class="dot dot-g"></span>
+            <span class="hero-terminal-title">talentmatch-pipeline.py</span>
+          </div>
+          <div class="hero-terminal-body">
+            <p><span class="prompt">$</span> ingest --formats=pdf,docx,txt --dedup=sha256</p>
+            <p class="out">Magic-byte validation → versioned extraction → source_trace</p>
+            <p><span class="prompt">$</span> search --mode=hybrid --index=pgvector-hnsw</p>
+            <p class="out">Okapi BM25 + all-MiniLM-L6-v2 (384d) + canonical skills (Weighted / RRF)</p>
+            <p><span class="prompt">$</span> rank --signals=8 --explain --eval=talentmatch_benchmark_v2</p>
+            <p class="out out-green">✓ Holdout NDCG@3: 0.9635 (+0.1297 vs TF-IDF) · Extraction Macro-F1: 0.9957</p>
+          </div>
+        </div>
+
+        <section class="case-section">
+          <h2>Project Overview</h2>
+          <p>
+            TalentMatch AI evolved from a single-script CLI resume screener
+            (<code>main.py</code>, preserved) into a modular, multi-tenant AI
+            career intelligence and candidate-job matching platform. It helps
+            hiring teams ingest and normalize resumes, manage structured job
+            descriptions, search across candidates and roles using hybrid
+            lexical and semantic retrieval, rank applicants with transparent
+            multi-signal breakdowns, and generate analytics reports.
+          </p>
+          <p>
+            Candidates and recruiters can also run transferable skill-gap
+            analyses, receive evidence-grounded resume feedback and interview
+            preparation, and execute reproducible retrieval and extraction
+            benchmarks directly from the dashboard or API.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Problem Statement</h2>
+          <p>
+            Manual resume screening breaks down quickly across large volumes of
+            PDF and DOCX files, while naive keyword filters penalize qualified
+            candidates who phrase equivalent experience differently. Conversely,
+            opaque black-box scoring provides no auditability, offers no
+            guidance on missing versus transferable skills, and risks
+            hallucinated claims or prompt injection when LLMs process untrusted
+            resume text directly.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Solution</h2>
+          <p>
+            TalentMatch AI separates deterministic ingestion, hybrid vector +
+            lexical retrieval, explainable multi-signal ranking, and
+            evidence-grounded AI coaching behind a FastAPI REST API
+            (<code>/api/v1</code>), SQLAlchemy 2.x + PostgreSQL
+            (<code>pgvector</code>) persistence, Celery + Redis asynchronous
+            workers, and an 11-page React + TypeScript + Tailwind CSS SPA.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Key Features</h2>
+          <ul>
+            <li>
+              <strong>Multi-Format Resume Ingestion &amp; Versioning:</strong>
+              Parses <code>.pdf</code>, <code>.docx</code>, and
+              <code>.txt</code> uploads up to 5 MB with SHA-256 duplicate
+              detection, immutable <code>ResumeVersion</code> snapshots, missing
+              field tracking, and extraction confidence scoring.
+            </li>
+            <li>
+              <strong>Structured Candidate Profiles:</strong> Extracts skills
+              with line-level evidence and canonical taxonomy normalization,
+              experience timelines, education, projects, certifications,
+              preferences, and <code>source_trace</code> metadata.
+            </li>
+            <li>
+              <strong>Job Description Management:</strong> Supports JSON
+              creation and <code>.txt</code>/<code>.pdf</code>/<code>.docx</code>
+              upload with automatic required/preferred skill extraction and
+              incremental embedding refresh.
+            </li>
+            <li>
+              <strong>Hybrid Search Engine:</strong> Combines Okapi BM25 lexical
+              scoring, 384-dimension <code>all-MiniLM-L6-v2</code> dense
+              embeddings via PostgreSQL <code>pgvector</code> HNSW indexes,
+              canonical skill overlap, metadata filters, and Weighted Min-Max or
+              Reciprocal Rank Fusion (RRF).
+            </li>
+            <li>
+              <strong>8-Signal Explainable Ranking Engine:</strong> Computes
+              deterministic scores across semantic similarity, lexical
+              relevance, required and preferred skill coverage, experience
+              compatibility, education, location, and preference alignment, plus
+              configurable organization weights, missing-skill penalties, and
+              <code>yes</code>/<code>review</code>/<code>no</code> eligibility
+              thresholds.
+            </li>
+            <li>
+              <strong>Skill-Gap Roadmaps &amp; Grounded AI Assistant:</strong>
+              Identifies transferable adjacent skills and learning roadmaps, and
+              generates resume feedback, match explanations, skill-gap coaching,
+              interview prep, and career recommendations via configurable LLM
+              providers or a deterministic grounded fallback.
+            </li>
+            <li>
+              <strong>Reporting &amp; Evaluation Framework:</strong> Exports
+              ranked candidate CSVs and Matplotlib-charted PDFs
+              (<code>fpdf2</code>), and runs reproducible benchmarks comparing
+              TF-IDF, BM25, semantic search, hybrid search, and the 8-signal
+              ranker.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Technical Architecture</h2>
+          <ul>
+            <li>
+              <strong>Frontend SPA:</strong> React 19 + TypeScript + Vite 6 +
+              Tailwind CSS v4 (<code>frontend/</code>) organized into 11 pages
+              (Dashboard, Resume Upload, Candidate Profiles, Job Management, Job
+              Search, Candidate Matching, Recommendations, Skill Gap, AI
+              Assistant, Evaluation, Settings), served by Nginx in Docker and
+              deployed on Vercel.
+            </li>
+            <li>
+              <strong>Backend API:</strong> FastAPI + Pydantic v2
+              (<code>src/api.py</code>, <code>src/api_v1/</code>) providing
+              OpenAPI documentation at <code>/docs</code>, Bearer JWT auth
+              (<code>PyJWT</code> + <code>bcrypt</code>), organization context
+              dependencies, and uniform error envelopes.
+            </li>
+            <li>
+              <strong>Database &amp; Vector Storage:</strong> PostgreSQL 16 +
+              <code>pgvector</code> managed via SQLAlchemy 2.x and 3 Alembic
+              migrations. Custom <code>EmbeddingVectorType</code> stores native
+              <code>Vector(384)</code> with partial HNSW cosine indexes
+              (<code>ix_embeddings_candidate_hnsw</code>,
+              <code>ix_embeddings_job_hnsw</code>) on PostgreSQL and JSON on
+              SQLite for zero-setup local dev/CI.
+            </li>
+            <li>
+              <strong>Background Processing:</strong> Task dispatcher
+              (<code>src/services/tasks.py</code>) routes async uploads, batch
+              matching, bulk indexing, and evaluations to Celery + Redis
+              (<code>TASK_EXECUTION_MODE=celery</code>) or a bounded local
+              <code>ThreadPoolExecutor</code> sharing the same retry and
+              <code>dead_letter</code> state machine.
+            </li>
+            <li>
+              <strong>5-Service Compose Stack:</strong> Orchestrates
+              <code>postgres</code> (<code>pgvector:pg16</code>),
+              <code>redis</code> (<code>redis:7-alpine</code>),
+              <code>backend</code> (Python 3.12), <code>worker</code> (Celery
+              prefork worker preloading <code>all-MiniLM-L6-v2</code>), and
+              <code>frontend</code> (Nginx).
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Technology Stack</h2>
+          <div class="tags">
+            <span class="tag">Python 3.12</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Pydantic v2</span>
+            <span class="tag">React 19</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Tailwind CSS v4</span>
+            <span class="tag">PostgreSQL 16</span>
+            <span class="tag">pgvector (HNSW)</span>
+            <span class="tag">SQLAlchemy 2.x</span>
+            <span class="tag">Alembic</span>
+            <span class="tag">Sentence Transformers</span>
+            <span class="tag">Okapi BM25</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">Celery 5</span>
+            <span class="tag">Redis 8</span>
+            <span class="tag">pdfplumber / python-docx / fpdf2</span>
+            <span class="tag">Docker Compose</span>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Important Engineering Decisions</h2>
+          <ul>
+            <li>
+              <strong>Dual-Dialect Vector Type &amp; SQL HNSW Search:</strong>
+              <code>EmbeddingVectorType.comparator_factory</code> enables real
+              PostgreSQL <code>&lt;=&gt;</code> cosine-distance ordering and
+              <code>LIMIT/OFFSET</code> SQL pagination over partial HNSW
+              indexes in production while remaining runnable against SQLite in
+              tests.
+            </li>
+            <li>
+              <strong>Retrieval Separated from Explainable Ranking:</strong>
+              Search narrows candidate sets efficiently, while the 8-signal
+              ranker applies deterministic, auditable weights and eligibility
+              rules persisted per organization in
+              <code>OrganizationSettings</code> — preventing resume prompt text
+              from altering scores.
+            </li>
+            <li>
+              <strong>Incremental Content-Hash Embedding Cache:</strong> Every
+              embedding row stores a SHA-256 <code>content_hash</code> keyed by
+              <code>(entity_type, entity_id, model_name)</code> so unchanged
+              resumes or jobs skip re-encoding, and updates/deletes invalidate
+              or purge vectors atomically.
+            </li>
+            <li>
+              <strong>Anti-Leakage Evaluation Benchmark:</strong> Replaced a
+              trivial initial fixture with <code>talentmatch_benchmark_v2</code>
+              (24 candidates, 12 queries split 4 dev / 8 eval holdout) featuring
+              conceptual synonyms and 3 hard-negative keyword traps, feeding
+              identical raw query text to all 5 compared systems alongside an
+              8-variant signal ablation study.
+            </li>
+            <li>
+              <strong>SPA Migration Over Streamlit:</strong> Replaced the single
+              Streamlit prototype script with React + TypeScript so JWT auth
+              state, interactive weight tuning, multi-facet filters, and async
+              job polling work cleanly without full-script reruns.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Data Flow &amp; Processing Pipeline</h2>
+          <ul>
+            <li>
+              <strong>1. Ingestion &amp; Parsing:</strong> Upload arrives at
+              <code>POST /api/v1/resumes/upload</code> → validates extension,
+              MIME, size (≤5 MB), and magic bytes → checks org-scoped SHA-256
+              <code>content_hash</code> for duplicates → extracts text via
+              <code>pdfplumber</code>/<code>python-docx</code> (sync or Celery
+              task) → extracts normalized skills, timeline, education, and
+              <code>ResumeVersion</code> snapshot.
+            </li>
+            <li>
+              <strong>2. Indexing:</strong> Generates 384-dim L2-normalized
+              vectors via <code>all-MiniLM-L6-v2</code> (pre-warmed in API
+              lifespan and Celery <code>worker_process_init</code>) and stores
+              them in <code>embeddings</code>.
+            </li>
+            <li>
+              <strong>3. Hybrid Search &amp; 8-Signal Ranking:</strong> Queries
+              combine BM25 lexical scores + <code>pgvector</code> HNSW cosine
+              similarity + canonical skill overlap; matching computes all 8
+              component signals, applies missing-required-skill penalties,
+              persists <code>MatchResult</code> breakdowns, and serves CSV/PDF
+              reports or grounded AI coaching.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Security &amp; Reliability Considerations</h2>
+          <ul>
+            <li>
+              <strong>Organization Multi-Tenancy &amp; RBAC:</strong>
+              <code>Organization</code>, <code>OrganizationMembership</code>, and
+              <code>organization_id</code> foreign keys isolate data across 8
+              scoped tables (<code>X-Organization-ID</code> context + role
+              checks for <code>candidate</code>, <code>recruiter</code>, and
+              <code>org_admin</code>), masking non-owner email/phone PII and
+              logging lifecycle deletions in <code>AuditLog</code>.
+            </li>
+            <li>
+              <strong>Upload Hardening:</strong> Enforces extension whitelist,
+              MIME check, magic-byte validation (<code>%PDF-</code>,
+              <code>PK\x03\x04</code> + <code>word/document.xml</code>, NUL-byte
+              rejection), and UUID-prefixed sanitized paths inside
+              <code>UPLOAD_DIR</code>.
+            </li>
+            <li>
+              <strong>Prompt Injection &amp; Hallucination Guards:</strong>
+              Detects override/breakout patterns, wraps untrusted resume/job
+              text in XML tags, validates LLM JSON outputs against Pydantic
+              schemas, flags unverified skills (including short skills such as
+              <code>sql</code>, <code>git</code>, <code>aws</code>,
+              <code>dbt</code>, <code>Go</code>, <code>R</code>) against DB
+              evidence, and falls back deterministically if external providers
+              fail.
+            </li>
+            <li>
+              <strong>Fairness Boundaries &amp; Rate Limiting:</strong> Never
+              extracts or scores protected attributes (age, gender, race,
+              religion, caste); applies Redis-backed (with in-memory fallback)
+              sliding-window rate limiting and <code>nosniff</code> /
+              <code>X-Frame-Options: DENY</code> headers.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Performance &amp; Scalability Considerations</h2>
+          <ul>
+            <li>
+              <strong>PostgreSQL HNSW Scale Benchmark:</strong> Verified
+              against live <code>pgvector/pgvector:pg16</code> from
+              <code>N=50</code> to <code>N=2500</code> embeddings
+              (<code>p50=17.25ms–42.61ms</code> semantic,
+              <code>20.57ms–51.40ms</code> hybrid) with <code>EXPLAIN</code>
+              confirming index scans on <code>ix_embeddings_candidate_hnsw</code>.
+            </li>
+            <li>
+              <strong>Cold-Start Elimination:</strong> Docker image pre-bakes
+              <code>all-MiniLM-L6-v2</code> into <code>/opt/hf_cache</code> and
+              pre-warms the model during FastAPI startup and Celery worker
+              process initialization, preventing first-request stalls.
+            </li>
+            <li>
+              <strong>Async Retry &amp; Idempotency:</strong> Celery tasks
+              track <code>BackgroundJob</code> status with unique
+              <code>idempotency_key</code> guards, up to 3 retries, and explicit
+              <code>dead_letter</code> terminal handling.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Known Limitations</h2>
+          <ul>
+            <li>
+              <strong>No OCR Support:</strong> Scanned image-only PDFs without
+              embedded text streams are intentionally rejected with HTTP
+              <code>422</code>.
+            </li>
+            <li>
+              <strong>Synthetic Benchmark &amp; Mocked External LLMs:</strong>
+              Evaluation metrics come from a controlled 24-candidate / 12-query
+              synthetic corpus (not large-scale production hiring logs), and
+              OpenAI/Gemini clients were verified via mocked failures and
+              <code>grounded_fallback</code> without live paid API keys.
+            </li>
+            <li>
+              <strong>Hand-Tuned Weights &amp; Taxonomy Edges:</strong> Signal
+              weights are organization-configurable rather than learned-to-rank
+              on hiring outcomes; broad substring aliases (such as
+              <code>"github"</code> or <code>"api"</code>) and North-American
+              phone regex formatting remain documented parsing edge cases.
+            </li>
+            <li>
+              <strong>Deployment Hardening Next Steps:</strong> Browser JWTs
+              currently use <code>localStorage</code>, edge TLS/HSTS/CSP headers
+              belong at the reverse proxy, Celery worker containers default to
+              root UID unless overridden, and multi-host deployments require
+              moving uploaded files from local volume storage to S3/GCS.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Evaluation &amp; Verified Scope</h2>
+          <p>
+            Verified in the repository's final hardening report across
+            <code>31/31</code> backend Pytest tests, <code>ruff</code>,
+            <code>mypy</code> (56 files), <code>4/4</code> frontend Vitest tests,
+            <code>eslint</code>, <code>tsc -b &amp;&amp; vite build</code>,
+            and full 5-container Docker Compose smoke checks. On the
+            <code>talentmatch_benchmark_v2</code> holdout split (8 queries,
+            <code>all-MiniLM-L6-v2</code>), the 8-signal hybrid ranker reached
+            <strong>MRR 1.0000</strong>, <strong>NDCG@3 0.9635</strong>
+            (<code>+0.1297</code> over TF-IDF baseline <code>0.8338</code>),
+            and <strong>Recall@5 0.9062</strong>.
+          </p>
+          <div class="metrics-grid" style="margin-top: 20px">
+            <div class="metric-box">
+              <span class="metric-num">0.9635</span>
+              <div class="metric-label">Holdout NDCG@3</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">0.9957</span>
+              <div class="metric-label">Extraction Macro-F1</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">8</span>
+              <div class="metric-label">Ranking Signals</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">21</span>
+              <div class="metric-label">SQLAlchemy Models</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Links &amp; Deployment</h2>
+          <div class="case-links case-links-section">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Amiya-Krishna/Automated-Resume-Screening-Tool"
+              target="_blank"
+              rel="noopener"
+              >View TalentMatch AI source code on GitHub</a
+            >
+            <a
+              class="btn btn-outline"
+              href="https://automated-resume-screening-tool-beta.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Open the TalentMatch AI live demo ↗</a
+            >
+          </div>
+        </section>
+
+        <div class="case-back">
+          <a class="btn btn-outline" href="../index.html#projects"
+            >← Back to all projects</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        Crafted with intent by <strong>Amiya Krishna Chaurasiya</strong> ·
+        Software Engineer · © 2026
+      </div>
+      <div class="footer-right">
+        <a
+          class="footer-link"
+          href="https://github.com/Amiya-Krishna"
+          target="_blank"
+          rel="noopener"
+          aria-label="Amiya Krishna Chaurasiya on GitHub"
+          >GITHUB</a
+        >
+        <a
+          class="footer-link"
+          href="https://www.linkedin.com/in/amiya-krishna"
+          target="_blank"
+          rel="noopener"
+          aria-label="Amiya Krishna Chaurasiya on LinkedIn"
+          >LINKEDIN</a
+        >
+        <a class="footer-link" href="../index.html">HOME</a>
+      </div>
+    </footer>
+
+    <script>
+      // Minimal theme toggle so the control isn't dead on this page
+      (function () {
+        const btn = document.getElementById("theme-toggle");
+        let isDark = true;
+        btn.addEventListener("click", function () {
+          isDark = !isDark;
+          document.body.setAttribute("data-theme", isDark ? "dark" : "light");
+          btn.textContent = isDark ? "☀️" : "🌙";
+        });
+      })();
+    </script>
+  </body>
+</html>

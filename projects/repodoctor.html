@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      RepoDoctor AI — Verification-Gated Code Analysis &amp; Repair | Amiya
+      Krishna Chaurasiya
+    </title>
+
+    <meta
+      name="description"
+      content="Case study of RepoDoctor AI, an AI-assisted JavaScript/TypeScript repository analysis and verification-gated repair platform built with React 19, Express 5, PostgreSQL, Prisma 6, BullMQ, Redis, Socket.IO, and isolated Docker test sandboxes."
+    />
+
+    <link
+      rel="canonical"
+      href="https://www.amiyakrishna.dev/projects/repodoctor.html"
+    />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="RepoDoctor AI — Verification-Gated Code Analysis &amp; Repair | Amiya Krishna Chaurasiya"
+    />
+    <meta
+      property="og:description"
+      content="Case study of RepoDoctor AI, an AI-assisted JavaScript/TypeScript repository analysis and verification-gated repair platform built with React 19, Express 5, PostgreSQL, Prisma 6, BullMQ, Redis, Socket.IO, and isolated Docker test sandboxes."
+    />
+    <meta
+      property="og:url"
+      content="https://www.amiyakrishna.dev/projects/repodoctor.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Amiya Krishna Chaurasiya" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="RepoDoctor AI — Verification-Gated Code Analysis &amp; Repair | Amiya Krishna Chaurasiya"
+    />
+    <meta
+      name="twitter:description"
+      content="Case study of RepoDoctor AI, an AI-assisted JavaScript/TypeScript repository analysis and verification-gated repair platform built with React 19, Express 5, PostgreSQL, Prisma 6, BullMQ, Redis, Socket.IO, and isolated Docker test sandboxes."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="alternate icon" href="../assets/favicon.svg" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/apple-touch-icon.png"
+    />
+
+    <!-- SoftwareApplication structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RepoDoctor AI",
+        "description": "AI-assisted repository analysis and verification-gated code repair platform for JavaScript and TypeScript repositories with isolated Docker test execution and human-approved GitHub pull requests.",
+        "url": "https://www.amiyakrishna.dev/projects/repodoctor.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "codeRepository": "https://github.com/Amiya-Krishna/RepoDoctor",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.amiyakrishna.dev/#person",
+          "name": "Amiya Krishna Chaurasiya"
+        },
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.amiyakrishna.dev/#person",
+          "name": "Amiya Krishna Chaurasiya"
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+      <a href="../index.html" class="nav-logo" style="text-decoration: none"
+        >AK//DEV</a
+      >
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button
+          class="theme-btn"
+          id="theme-toggle"
+          title="Toggle theme"
+          aria-label="Toggle light and dark theme"
+        >
+          ☀️
+        </button>
+      </div>
+    </nav>
+
+    <main class="case-main">
+      <div class="case-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>→</span>
+          <a href="../index.html#projects">Projects</a>
+          <span>→</span>
+          <span aria-current="page">RepoDoctor AI</span>
+        </nav>
+
+        <div class="case-status">
+          <span class="proj-status status-progress"
+            >🛠 In Progress · Not Deployed Yet (Docker Compose / Local)</span
+          >
+        </div>
+
+        <h1 class="case-title">RepoDoctor AI</h1>
+        <p class="case-subtitle">
+          An AI-assisted repository analysis and verification-gated code repair
+          platform for JavaScript and TypeScript repositories. Connects to
+          GitHub, analyzes code under explicit privacy consent and secret
+          redaction, calculates deterministic risk scores, tests proposed
+          patches inside network-less Docker containers, and opens GitHub pull
+          requests only after verification and human approval — never
+          auto-merging.
+        </p>
+
+        <div class="case-tags">
+          <span class="tag">React 19</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Node.js 22</span>
+          <span class="tag">Express 5</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Prisma 6</span>
+          <span class="tag">BullMQ + Redis</span>
+          <span class="tag">Socket.IO 4</span>
+          <span class="tag">Docker Sandbox</span>
+          <span class="tag">GitHub OAuth &amp; Webhooks</span>
+        </div>
+
+        <div class="case-links">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Amiya-Krishna/RepoDoctor"
+            target="_blank"
+            rel="noopener"
+            aria-label="View RepoDoctor AI source code on GitHub"
+            ><svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.77 10.78.57.1.78-.25.78-.55v-2.16c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.01 0 0 .96-.31 3.14 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.56.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.19 5.61.41.35.77 1.04.77 2.1v3.11c0 .3.2.66.79.55A11.53 11.53 0 0 0 23.02 11.52C23.02 5.24 18.27.5 12 .5Z"
+              />
+            </svg>
+            View Source on GitHub</a
+          >
+          <span class="btn btn-outline btn-disabled" aria-disabled="true"
+            >Not Deployed Yet (Runs Locally / Docker Compose)</span
+          >
+        </div>
+
+        <div class="hero-terminal" style="margin-bottom: 52px; max-width: none">
+          <div class="hero-terminal-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span
+            ><span class="dot dot-g"></span>
+            <span class="hero-terminal-title">repodoctor-repair-flow.sh</span>
+          </div>
+          <div class="hero-terminal-body">
+            <p><span class="prompt">$</span> github-sync --oauth --hmac-webhooks</p>
+            <p class="out">Shallow clone → snapshot → context (≤30 JS/TS files) + lexical memory</p>
+            <p><span class="prompt">$</span> guard-ai --mode=CLOUD|LOCAL --redact-secrets</p>
+            <p class="out">BugDetectionAgent + SecurityAgent (AI + 6 regex rules) → Deterministic Risk Score</p>
+            <p><span class="prompt">$</span> repair-loop --max-attempts=3 --docker-network=none</p>
+            <p class="out out-green">✓ FixAgent → PatchPolicy → Isolated Docker Test → VerificationGate → AWAITING_APPROVAL → PR</p>
+          </div>
+        </div>
+
+        <section class="case-section">
+          <h2>Project Overview</h2>
+          <p>
+            RepoDoctor AI connects to a developer's GitHub account via OAuth,
+            ingests selected JavaScript and TypeScript repositories into
+            disposable workspaces, builds bounded source context alongside
+            repository memory, runs AI-assisted bug and security analysis backed
+            by a deterministic risk engine, and executes an isolated repair loop.
+          </p>
+          <p>
+            Every automated repair runs inside a fresh disposable git clone,
+            validates patches against strict path and dangerous-code rules,
+            executes allowlisted tests inside a network-less Docker container,
+            retries failed attempts up to three times with failure feedback, and
+            pauses at <code>AWAITING_APPROVAL</code> until the repository owner
+            approves publication. Before pushing a branch and opening a GitHub
+            pull request, the patch is re-applied to a fresh clone and re-tested.
+            RepoDoctor never merges pull requests automatically.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Problem Statement</h2>
+          <p>
+            Reviewing growing JavaScript and TypeScript codebases for subtle
+            runtime bugs and security defects is time-consuming, while trusting
+            unverified LLM-generated patches directly against a repository is
+            unsafe. Sending unredacted source files without user consent risks
+            secret leakage, running untrusted repository test suites directly on
+            an API host creates execution hazards, and opening unverified or
+            auto-merged pull requests introduces regressions.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Solution</h2>
+          <p>
+            RepoDoctor AI separates control-plane requests, background scanning,
+            and sandboxed test execution across dedicated Express API, BullMQ
+            scan worker, and repair worker processes backed by PostgreSQL
+            (Prisma 6) and Redis. AI egress defaults to off (<code>NONE</code>)
+            until explicit consent is granted, passes through a single redaction
+            and audit choke point, and isolates test runs in hardened Docker
+            containers before requiring human approval for PR creation.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Key Features</h2>
+          <ul>
+            <li>
+              <strong>GitHub Integration:</strong> GitHub OAuth flow with
+              signed JWT state bound to an HttpOnly cookie, repository listing
+              and sync, git-over-HTTPS via <code>GIT_CONFIG_*</code> environment
+              variables, and HMAC-SHA256 webhook ingestion with replay
+              protection.
+            </li>
+            <li>
+              <strong>Privacy-First AI Consent &amp; Redaction:</strong> Per-user
+              <code>PrivacySettings</code> defaulting to <code>NONE</code>
+              (Cloud AI, Self-hosted OpenAI-compatible AI, or Off), versioned
+              informed consent, in-flight consent watchdog, automatic exclusion
+              of sensitive files (<code>.env*</code>, <code>*.pem</code>,
+              <code>*.key</code>), and regex secret redaction plus post-redaction
+              re-scan before any model call.
+            </li>
+            <li>
+              <strong>Bug &amp; Security Analysis:</strong> Multi-agent pipeline
+              combining <code>BugDetectionAgent</code>,
+              <code>SecurityAgent</code> (AI findings merged and deduplicated
+              with a 6-rule deterministic static scanner), and
+              <code>TestGenerationAgent</code>, plus lexical hashed-vector
+              repository memory.
+            </li>
+            <li>
+              <strong>Deterministic Risk Scoring:</strong> Scores every finding
+              using severity base score, category bonus, and finding confidence
+              capped at 100 (<code>CRITICAL</code> / <code>HIGH</code> /
+              <code>MEDIUM</code> / <code>LOW</code>, priorities
+              <code>P0</code>–<code>P3</code>), computing overall repository
+              risk from the top five findings.
+            </li>
+            <li>
+              <strong>Automated Patch &amp; Retry Loop:</strong> Generates
+              structured <code>REPLACE</code>/<code>DELETE</code>/<code>INSERT</code>
+              changes, enforces path/size/content policies, tests in a
+              network-less Docker container, and retries up to 3 times using
+              previous Docker and verification evidence.
+            </li>
+            <li>
+              <strong>Verification-Gated &amp; Human-Approved PRs:</strong>
+              Downgrades any AI <code>VERIFIED</code> verdict unless Docker
+              exited with code 0 without timeout, binds human approval to the
+              SHA-256 patch hash and base commit, re-tests on a fresh clone
+              before pushing, and opens an unmerged pull request.
+            </li>
+            <li>
+              <strong>Real-Time Progress &amp; Audit History:</strong> Streams
+              scan and repair stage updates via Socket.IO to authenticated
+              per-user rooms while persisting an append-only
+              <code>SecurityAuditEvent</code> log.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Technical Architecture</h2>
+          <ul>
+            <li>
+              <strong>Web Client:</strong> React 19 + TypeScript + Vite 8 SPA
+              communicating over REST + JWT and Socket.IO (proxied through
+              Nginx on port 8080 in Docker Compose). Pages cover repositories,
+              analysis results, analysis history, repair reports, privacy
+              settings, and audit activity.
+            </li>
+            <li>
+              <strong>API &amp; Realtime Gateway:</strong> Node.js 22 + Express
+              5 (TypeScript ESM/NodeNext) handles auth, ownership checks,
+              rate-limited routes, GitHub OAuth/webhooks, and BullMQ
+              <code>QueueEvents</code> forwarding to Socket.IO rooms
+              (<code>user:&lt;userId&gt;</code>).
+            </li>
+            <li>
+              <strong>Queue &amp; Worker Fleet:</strong> Redis 7 + BullMQ 5
+              separates <code>repository-scan</code> (<code>scan.worker.ts</code>,
+              default concurrency 2, 3 exponential backoff attempts) and
+              <code>autonomous-repair</code> (<code>repair.worker.ts</code>,
+              default concurrency 1, queue attempts 1 so retries stay inside the
+              bounded 3-attempt repair loop), plus a daily
+              <code>maintenance.scheduler.ts</code> retention purge.
+            </li>
+            <li>
+              <strong>Database Layer:</strong> PostgreSQL 16 via Prisma 6 ORM
+              (<code>@prisma/adapter-pg</code>), comprising 21 models and 19
+              migrations covering users, repositories, analyses, findings,
+              risk assessments, fix proposals, Docker test runs, repair jobs,
+              memory chunks, webhook outbox rows, notifications, and audit logs.
+            </li>
+            <li>
+              <strong>AI Provider Layer:</strong> <code>AIProviderManager</code>
+              chains OpenRouter → Groq → Gemini (or routes to a self-hosted
+              OpenAI-compatible endpoint in <code>LOCAL</code> mode), wrapped by
+              <code>GuardedAIProvider</code>.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Technology Stack</h2>
+          <div class="tags">
+            <span class="tag">React 19</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Vite 8</span>
+            <span class="tag">Node.js 22</span>
+            <span class="tag">Express 5</span>
+            <span class="tag">PostgreSQL 16</span>
+            <span class="tag">Prisma 6</span>
+            <span class="tag">Redis 7</span>
+            <span class="tag">BullMQ 5</span>
+            <span class="tag">Socket.IO 4</span>
+            <span class="tag">Docker</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Playwright &amp; Vitest</span>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Important Engineering Decisions</h2>
+          <ul>
+            <li>
+              <strong>Single AI Choke Point (<code>GuardedAIProvider</code>):</strong>
+              All LLM requests pass through one wrapper that appends untrusted
+              data instructions, redacts secrets, fails closed if any secret
+              pattern remains, caps prompt length at 600,000 characters, checks
+              consent before and during flight, and writes a metadata-only audit
+              event in the same fail-closed flow.
+            </li>
+            <li>
+              <strong>Independent Execution Gate over Model Trust:</strong>
+              <code>VerificationAgent</code> evaluates test logs, but
+              <code>enforceExecutionEvidence()</code> deterministically
+              downgrades any <code>VERIFIED</code> verdict to
+              <code>FAILED</code> or <code>INCONCLUSIVE</code> if the Docker
+              test run did not exit 0 cleanly without timing out.
+            </li>
+            <li>
+              <strong>Approval Bound to Exact Patch Hash &amp; Base Commit:</strong>
+              Human approval requires matching the SHA-256
+              <code>patchHash</code> displayed in the UI (rejecting concurrent
+              or stale approvals with <code>409 PATCH_CHANGED</code>), and
+              publication re-runs tests on a fresh clone if unrelated commits
+              landed, or requests re-approval if patched files moved.
+            </li>
+            <li>
+              <strong>Two-Zone Security Topology:</strong> The Compose stack
+              deliberately omits the Docker CLI and host socket from the public
+              <code>repair-worker</code> container; real Docker test execution
+              is intended for a dedicated isolated sandbox host/VM.
+            </li>
+            <li>
+              <strong>Durable Webhook Outbox:</strong> Raw-body HMAC verification
+              writes <code>WebhookDelivery</code> and
+              <code>WebhookScanOutbox</code> rows atomically before returning to
+              GitHub, letting a recovery sweep re-enqueue missed deliveries using
+              deterministic job IDs (<code>github-&lt;delivery&gt;-&lt;repo&gt;</code>).
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Data Flow &amp; Processing Pipeline</h2>
+          <ul>
+            <li>
+              <strong>1. Ingestion &amp; Analysis:</strong> Triggered manually
+              (<code>POST /api/repositories/ingest</code> → <code>202</code>) or
+              by signed webhook → <code>scan-worker</code> shallow-clones one
+              branch to <code>os.tmpdir()/repodoctor/&lt;uuid&gt;</code> →
+              builds repository snapshot and context (up to 30 JS/TS files ≤50
+              KB) → indexes/retrieves lexical memory → runs Bug, Security, and
+              Test agents → computes deterministic risk scores → saves findings
+              and removes temporary clone in <code>finally</code>.
+            </li>
+            <li>
+              <strong>2. Verification-Gated Repair Loop:</strong> Triggered via
+              <code>POST /api/repairs</code> with an allowlisted
+              <code>testCommand</code> → <code>repair-worker</code> clones
+              <code>Analysis.sourceRef</code> → runs up to 3 retry attempts, each
+              in a new disposable workspace/branch → <code>FixAgent</code>
+              proposes changes → <code>validatePatchPolicy</code> &amp; symlink
+              checks → applies edits bottom-to-top → runs Docker test container
+              → <code>VerificationAgent</code> +
+              <code>enforceExecutionEvidence</code>.
+            </li>
+            <li>
+              <strong>3. Approval &amp; Pull Request Publication:</strong>
+              <code>VERIFIED</code> transitions to
+              <code>AWAITING_APPROVAL</code> → owner approves via
+              <code>POST /api/repairs/:id/approve</code> → atomic claim moves
+              state through <code>REVALIDATING</code> → <code>TESTING</code> →
+              <code>BRANCH_PUSHED</code> → <code>PR_CREATED</code> →
+              <code>COMPLETED</code> on a deterministic branch
+              (<code>repodoctor/fix-&lt;hash&gt;</code>) without force-push or
+              merge.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Security &amp; Reliability Considerations</h2>
+          <ul>
+            <li>
+              <strong>Token Encryption at Rest:</strong> GitHub OAuth tokens are
+              encrypted with AES-256-GCM (<code>v1:&lt;keyId&gt;:&lt;iv&gt;:&lt;tag&gt;:&lt;ct&gt;</code>
+              with key ID bound as AAD), validated on startup in production, and
+              never passed into container environments or git remote URLs.
+            </li>
+            <li>
+              <strong>Container Sandbox Hardening:</strong> Test runs execute
+              under <code>--network none</code>, <code>--ipc none</code>,
+              <code>--cap-drop ALL</code>, <code>--security-opt no-new-privileges</code>,
+              <code>--read-only</code> rootfs, <code>noexec</code> tmpfs,
+              non-root numeric UID, memory/CPU/PID/nofile caps, and optional
+              gVisor runtime (<code>--runtime runsc</code>).
+            </li>
+            <li>
+              <strong>Install &amp; Command Policies:</strong>
+              <code>test-command-policy.ts</code> restricts commands to
+              allowlisted <code>node</code>/<code>npm</code>/<code>pnpm</code>
+              test, lint, typecheck, and build forms (blocking shells,
+              <code>npx</code>, and <code>node -e</code>).
+              <code>install-policy.ts</code> disables lifecycle scripts and
+              rejects git/URL/file dependencies, rc files, and non-registry
+              lockfile hosts.
+            </li>
+            <li>
+              <strong>Append-Only Audit &amp; Retention:</strong> PostgreSQL
+              triggers block updates and premature deletes (&lt;365 days) on
+              <code>SecurityAuditEvent</code>, while daily maintenance purges
+              expired analyses per user retention settings (1–365 days) and
+              supports full user data deletion.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Performance &amp; Scalability Considerations</h2>
+          <ul>
+            <li>
+              <strong>Async Queue Decoupling:</strong> Heavy git cloning,
+              multi-agent LLM calls, and Docker test execution run completely
+              off the Express event loop inside separate scan and repair worker
+              processes.
+            </li>
+            <li>
+              <strong>Bounded Prompts &amp; Output:</strong> Context collection
+              caps at 30 JS/TS files (≤50 KB each), prompts cap at 600,000
+              characters, lexical RAG caps at 250 files / 3 MB / 1,500 chunks,
+              and Docker test outputs truncate at 1,000,000 characters with
+              configurable execution timeouts.
+            </li>
+            <li>
+              <strong>Horizontal Worker Scaling Caveats:</strong> API rate
+              limiting currently uses an in-memory store (designed for single-node
+              until replaced by a shared Redis store across multiple API
+              replicas), and each repair worker relies on a co-located Docker
+              daemon sharing the filesystem for bind-mounted workspaces.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Known Limitations</h2>
+          <ul>
+            <li>
+              <strong>Not Deployed Publicly Yet:</strong> The repository notes
+              open release blockers before public launch — including executing
+              live GitHub OAuth and PR tests against a real GitHub repository
+              (currently tested against a local fake REST server and bare git
+              repo), adding edge TLS termination, migrating to fine-grained
+              GitHub App permissions, and sharing rate-limit state across API
+              replicas.
+            </li>
+            <li>
+              <strong>Docker Compose Repair Execution:</strong> Under
+              <code>docker-compose.yml</code>, the <code>repair-worker</code>
+              container omits the Docker CLI and host socket by design, so
+              repairs end <code>INCONCLUSIVE</code> unless the repair worker
+              runs on a dedicated host/VM with Docker (or gVisor
+              <code>runsc</code>, which is unit-tested as configuration only).
+            </li>
+            <li>
+              <strong>Context &amp; Memory Scope:</strong> Context selection
+              picks the first 30 JS/TS files in traversal order rather than
+              dependency-graph relevance; repository memory uses lexical
+              hashed vectors in PostgreSQL JSON (not neural embeddings) and is
+              not consumed by the Fix Agent.
+            </li>
+            <li>
+              <strong>Incomplete Modules &amp; Assets:</strong>
+              <code>TestGenerationAgent</code> output is not persisted to
+              <code>GeneratedTest</code> by the pipeline; the benchmark
+              evaluator (5 seeded cases) has no published end-to-end pipeline
+              results; real UI screenshots, demo recordings, and a license file
+              are listed as planned in the repository README.
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Current Scope</h2>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-num">21</span>
+              <div class="metric-label">Prisma Models</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">19</span>
+              <div class="metric-label">SQL Migrations</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">5</span>
+              <div class="metric-label">AI Agents</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">3</span>
+              <div class="metric-label">Max Repair Retries</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Links &amp; Deployment Status</h2>
+          <p>
+            <strong>Deployment Status:</strong> Not deployed yet — configured
+            for local development and Docker Compose
+            (<code>http://localhost:8080</code>). No live public URL exists.
+          </p>
+          <div class="case-links case-links-section" style="margin-top: 16px">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Amiya-Krishna/RepoDoctor"
+              target="_blank"
+              rel="noopener"
+              >View RepoDoctor AI source code on GitHub</a
+            >
+          </div>
+        </section>
+
+        <div class="case-back">
+          <a class="btn btn-outline" href="../index.html#projects"
+            >← Back to all projects</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        Crafted with intent by <strong>Amiya Krishna Chaurasiya</strong> ·
+        Software Engineer · © 2026
+      </div>
+      <div class="footer-right">
+        <a
+          class="footer-link"
+          href="https://github.com/Amiya-Krishna"
+          target="_blank"
+          rel="noopener"
+          aria-label="Amiya Krishna Chaurasiya on GitHub"
+          >GITHUB</a
+        >
+        <a
+          class="footer-link"
+          href="https://www.linkedin.com/in/amiya-krishna"
+          target="_blank"
+          rel="noopener"
+          aria-label="Amiya Krishna Chaurasiya on LinkedIn"
+          >LINKEDIN</a
+        >
+        <a class="footer-link" href="../index.html">HOME</a>
+      </div>
+    </footer>
+
+    <script>
+      // Minimal theme toggle so the control isn't dead on this page
+      (function () {
+        const btn = document.getElementById("theme-toggle");
+        let isDark = true;
+        btn.addEventListener("click", function () {
+          isDark = !isDark;
+          document.body.setAttribute("data-theme", isDark ? "dark" : "light");
+          btn.textContent = isDark ? "☀️" : "🌙";
+        });
+      })();
+    </script>
+  </body>
+</html>

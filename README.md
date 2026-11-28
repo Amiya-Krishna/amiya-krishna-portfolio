@@ -47,7 +47,9 @@ My Portfolio/
 ├── projects/                  # Crawlable static case-study pages, one per featured project
 │   ├── job-application-tracker.html
 │   ├── collexa.html
-│   └── community-discussion-forum.html
+│   ├── community-discussion-forum.html
+│   ├── repodoctor.html
+│   └── talentmatch-ai.html
 ├── assets/
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png   # 180×180 PNG for iOS home-screen icon
@@ -87,6 +89,8 @@ python3 -m http.server 8000
 | **Job Application Tracker + Matching Engine** ⭐     | React/Vite + Express + PostgreSQL tracker extended with a BullMQ/Redis worker fleet doing ingestion, TF-IDF/embedding matching, fuzzy dedup, and semi-automated applying. | React · Express 5 · PostgreSQL · BullMQ · Redis · Playwright | [Case Study](https://www.amiyakrishna.dev/projects/job-application-tracker.html) · [Live](https://job-application-tracker-portal-ten.vercel.app) · [Code](https://github.com/Amiya-Krishna/Automated-Job-Application-Tracking-System-with-Email-Ingestion-and-Analytics-Pipeline) |
 | **Collexa — College Decision Intelligence Platform** | Search, filter, compare and get an AI-assisted, rank-based college recommendation. Live in production.                                                                    | Next.js 16 · TypeScript · Prisma · PostgreSQL · Zod          | [Case Study](https://www.amiyakrishna.dev/projects/collexa.html) · [Live](https://college-discovery-vert.vercel.app) · [Code](https://github.com/Amiya-Krishna/Collexa-College-Decision-Intelligence-Platform)                                                                    |
 | **Real-Time Discussion Platform**                    | Threaded discussions with real-time chat, notifications, and JWT auth via Socket.IO.                                                                                      | React · Node.js · Express · MongoDB · Socket.IO              | [Case Study](https://www.amiyakrishna.dev/projects/community-discussion-forum.html) · [Live](https://community-discussion-forum-with-rea-roan.vercel.app) · [Code](https://github.com/Amiya-Krishna/Community-Discussion-Forum-with-Real-Time-Chat)                               |
+| **RepoDoctor AI**                                    | AI-assisted JS/TS repository analysis, deterministic risk scoring, isolated network-less Docker repair testing (≤3 retries), and approval-gated GitHub PRs.               | React 19 · Express 5 · PostgreSQL · Prisma · BullMQ · Docker | [Case Study](https://www.amiyakrishna.dev/projects/repodoctor.html) · Not deployed yet · [Code](https://github.com/Amiya-Krishna/RepoDoctor)                                                                                                                                    |
+| **TalentMatch AI**                                   | Multi-tenant resume parsing, hybrid BM25 + Sentence Transformer (`pgvector` HNSW) search, 8-signal explainable candidate ranking, skill-gap roadmaps, and evaluation.     | Python · FastAPI · React · PostgreSQL · pgvector · Celery    | [Case Study](https://www.amiyakrishna.dev/projects/talentmatch-ai.html) · [Live](https://automated-resume-screening-tool-beta.vercel.app/) · [Code](https://github.com/Amiya-Krishna/Automated-Resume-Screening-Tool)                                                          |
 
 Full case studies (problem, solution, architecture, scaling, metrics, screenshots) are available on the [live site](https://www.amiyakrishna.dev/#projects) under the Projects section — data is grounded in the actual repo READMEs, not invented.
 

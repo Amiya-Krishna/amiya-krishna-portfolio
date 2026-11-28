@@ -707,6 +707,195 @@
               >
             </div>
           </div>
+
+          <div class="proj-card reveal" onclick="window.location.href='/projects/repodoctor.html'">
+            <div class="proj-thumb">
+              <div class="hero-terminal-bar" style="padding: 10px 14px">
+                <span class="dot dot-r"></span><span class="dot dot-y"></span
+                ><span class="dot dot-g"></span>
+              </div>
+              <div
+                class="hero-terminal-body"
+                style="padding: 12px 16px; font-size: 0.72rem; line-height: 1.55"
+              >
+                <p><span class="prompt">$</span> scan --consent=CLOUD --redact</p>
+                <p class="out">Bug &amp; Security Agents · Risk Score 0–100</p>
+                <p><span class="prompt">$</span> repair --docker --network=none</p>
+                <p class="out out-green">✓ Verified (≤3 retries) → Approval → PR</p>
+              </div>
+              <span class="proj-status status-progress"
+                >🛠 In Progress · Not Deployed</span
+              >
+            </div>
+            <div class="proj-body">
+              <div class="proj-header">
+                <div class="proj-num">04</div>
+                <a
+                  href="https://github.com/Amiya-Krishna/RepoDoctor"
+                  target="_blank"
+                  rel="noopener"
+                  class="proj-link"
+                  onclick="event.stopPropagation()"
+                  title="View source on GitHub"
+                  aria-label="View RepoDoctor AI source code on GitHub"
+                  ><svg
+                    aria-hidden="true"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.77 10.78.57.1.78-.25.78-.55v-2.16c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.01 0 0 .96-.31 3.14 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.56.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.19 5.61.41.35.77 1.04.77 2.1v3.11c0 .3.2.66.79.55A11.53 11.53 0 0 0 23.02 11.52C23.02 5.24 18.27.5 12 .5Z"
+                    /></svg
+                ></a>
+              </div>
+              <h3>RepoDoctor AI</h3>
+
+              <div class="proj-pitch">
+                <p>
+                  <span class="pitch-label">Problem</span>Detecting real bugs and
+                  security vulnerabilities in JS/TS repositories and validating
+                  fixes safely without touching local code or opening unverified
+                  PRs is slow and risky.
+                </p>
+                <p>
+                  <span class="pitch-label">Solution</span>Node 22 + Express 5 +
+                  PostgreSQL (Prisma 6) + BullMQ/Redis platform that connects
+                  GitHub, builds repo context, runs AI bug/security analysis with
+                  deterministic risk scoring, patches disposable clones, tests
+                  inside network-less Docker containers (up to 3 retries), and
+                  opens a GitHub PR only after verification and human approval.
+                </p>
+                <p>
+                  <span class="pitch-label">Highlights</span>Consent-gated AI
+                  egress &amp; secret redaction, AES-256-GCM token encryption,
+                  allowlisted test commands &amp; patch policies, Docker
+                  --network none / --cap-drop ALL sandbox, Socket.IO live
+                  progress, and no auto-merge.
+                </p>
+              </div>
+
+              <div class="tags">
+                <span class="tag">React 19 + TypeScript</span>
+                <span class="tag">Node.js 22 + Express 5</span>
+                <span class="tag">PostgreSQL + Prisma 6</span>
+                <span class="tag">BullMQ + Redis</span>
+                <span class="tag">Socket.IO</span>
+                <span class="tag">Docker Sandbox</span>
+              </div>
+              <a
+                class="proj-cta"
+                href="/projects/repodoctor.html"
+                onclick="event.stopPropagation()"
+                >View full RepoDoctor AI case study
+                <span class="proj-cta-arrow" aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+
+          <div class="proj-card reveal" onclick="window.location.href='/projects/talentmatch-ai.html'">
+            <div class="proj-thumb">
+              <div class="hero-terminal-bar" style="padding: 10px 14px">
+                <span class="dot dot-r"></span><span class="dot dot-y"></span
+                ><span class="dot dot-g"></span>
+              </div>
+              <div
+                class="hero-terminal-body"
+                style="padding: 12px 16px; font-size: 0.72rem; line-height: 1.55"
+              >
+                <p><span class="prompt">$</span> search --mode=hybrid --fusion=rrf</p>
+                <p class="out">BM25 + all-MiniLM-L6-v2 (pgvector HNSW)</p>
+                <p><span class="prompt">$</span> rank --signals=8 --explain</p>
+                <p class="out out-green">✓ NDCG@3 0.9635 · Macro-F1 0.9957</p>
+              </div>
+              <span class="proj-status status-live"
+                ><span class="live-dot"></span>Live Demo</span
+              >
+            </div>
+            <div class="proj-body">
+              <div class="proj-header">
+                <div class="proj-num">05</div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <a
+                    href="https://automated-resume-screening-tool-beta.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="proj-link"
+                    onclick="event.stopPropagation()"
+                    title="Open TalentMatch AI Live Demo"
+                    aria-label="Open TalentMatch AI live demo"
+                    >↗</a
+                  >
+                  <a
+                    href="https://github.com/Amiya-Krishna/Automated-Resume-Screening-Tool"
+                    target="_blank"
+                    rel="noopener"
+                    class="proj-link"
+                    onclick="event.stopPropagation()"
+                    title="View source on GitHub"
+                    aria-label="View TalentMatch AI source code on GitHub"
+                    ><svg
+                      aria-hidden="true"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.77 10.78.57.1.78-.25.78-.55v-2.16c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.01 0 0 .96-.31 3.14 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.56.23 2.72.11 3.01.73.79 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.19 5.61.41.35.77 1.04.77 2.1v3.11c0 .3.2.66.79.55A11.53 11.53 0 0 0 23.02 11.52C23.02 5.24 18.27.5 12 .5Z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <h3>
+                TalentMatch AI — Automated Resume Screening &amp; Job Matching
+                Platform
+              </h3>
+
+              <div class="proj-pitch">
+                <p>
+                  <span class="pitch-label">Problem</span>Screening unstructured
+                  PDF/DOCX resumes at scale with rigid keyword filters hides
+                  strong transferable candidates and offers zero scoring
+                  transparency.
+                </p>
+                <p>
+                  <span class="pitch-label">Solution</span>Multi-tenant Python +
+                  FastAPI + React/TypeScript + PostgreSQL (pgvector) platform
+                  with Celery/Redis background tasks, SHA-256 deduplicated
+                  versioned parsing, hybrid BM25 + Sentence Transformer search,
+                  and an 8-signal explainable ranker.
+                </p>
+                <p>
+                  <span class="pitch-label">Highlights</span>SQL HNSW cosine
+                  retrieval, configurable ranking weights &amp; missing-skill
+                  penalties, skill-gap learning roadmaps, grounded AI interview
+                  prep, CSV/PDF reports, and reproducible evaluation
+                  benchmarks.
+                </p>
+              </div>
+
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">PostgreSQL + pgvector</span>
+                <span class="tag">Sentence Transformers</span>
+                <span class="tag">BM25</span>
+                <span class="tag">SQLAlchemy</span>
+                <span class="tag">Celery + Redis</span>
+              </div>
+              <a
+                class="proj-cta"
+                href="/projects/talentmatch-ai.html"
+                onclick="event.stopPropagation()"
+                >View full TalentMatch AI case study
+                <span class="proj-cta-arrow" aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </section>
