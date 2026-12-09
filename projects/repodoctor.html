@@ -498,6 +498,16 @@
         </section>
 
         <section class="case-section">
+          <h2>Verification &amp; Release Readiness</h2>
+          <ul>
+            <li><strong>Server:</strong> unit tests run without external services; PostgreSQL/Redis integration tests and Docker isolation tests are available as separate verification layers.</li>
+            <li><strong>Client:</strong> Vitest component tests, linting, production build and a Playwright privacy-flow end-to-end test are documented.</li>
+            <li><strong>Strict CI mode:</strong> <code>REQUIRE_INTEGRATION_TESTS=true</code> and <code>REQUIRE_DOCKER_TESTS=true</code> make missing PostgreSQL, Redis or Docker fail the run instead of silently skipping those checks.</li>
+            <li><strong>External integration boundary:</strong> live GitHub OAuth and pull-request flows against a real GitHub repository remain release work; local fake REST and bare-git fixtures are not represented as live-provider verification.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
           <h2>Known Limitations</h2>
           <ul>
             <li>
