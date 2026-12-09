@@ -262,12 +262,16 @@
         <section class="case-section">
           <h2>Technology Stack</h2>
           <div class="tags">
-            <span class="tag">React 18</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">Socket.IO</span>
-            <span class="tag">JWT</span>
+            <span class="tag">React 19</span>
+            <span class="tag">React Router 7</span>
+            <span class="tag">Vite 8</span>
+            <span class="tag">Node.js 18+</span>
+            <span class="tag">Express 5</span>
+            <span class="tag">MongoDB + Mongoose 9</span>
+            <span class="tag">Socket.IO 4.8</span>
+            <span class="tag">Zod 4</span>
+            <span class="tag">JWT + bcrypt</span>
+            <span class="tag">DOMPurify</span>
           </div>
         </section>
 
@@ -293,6 +297,18 @@
               in object storage
             </li>
           </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Real-Time, Security &amp; Product Engineering</h2>
+          <ul>
+            <li><strong>Encrypted messaging:</strong> direct and group chat messages use AES-256-GCM encryption; the chat experience includes read receipts, typing indicators, presence and a retry queue for offline sends.</li>
+            <li><strong>Persistent discussions:</strong> rich-text publishing supports code blocks, links, images, tags and mentions; nested replies, bookmarks and reactions remain part of the persisted discussion model.</li>
+            <li><strong>Realtime authorization:</strong> Socket.IO rooms validate the authenticated user and token version rather than trusting a client-supplied room identifier.</li>
+            <li><strong>Input and content safety:</strong> Zod route schemas, ObjectId guards, write rate limits, Helmet and DOMPurify HTML sanitization protect API and rich-content boundaries.</li>
+            <li><strong>Responsive workspace:</strong> the dashboard combines navigation, a discussion feed and a Community Pulse rail; React Router lazy routes and Vite code-splitting keep the client modular.</li>
+          </ul>
+          <p><strong>Known deployment constraint:</strong> uploaded images currently use local server storage; durable production hosting needs object storage because ephemeral hosts can discard local files on redeploy.</p>
         </section>
 
         <section class="case-section">
