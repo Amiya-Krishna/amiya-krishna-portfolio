@@ -305,12 +305,12 @@
         <section class="case-section">
           <h2>Technology Stack</h2>
           <div class="tags">
-            <span class="tag">Node.js 22</span>
+            <span class="tag">Node.js 26</span>
             <span class="tag">Express 5</span>
-            <span class="tag">PostgreSQL + Prisma 5</span>
+            <span class="tag">PostgreSQL + Prisma 7</span>
             <span class="tag">Redis + BullMQ</span>
             <span class="tag">React 19 + Vite + Tailwind</span>
-            <span class="tag">Expo 57 / React Native 0.86</span>
+            <span class="tag">Expo 58 / React Native 0.88</span>
             <span class="tag">Chrome Manifest V3</span>
             <span class="tag">Playwright</span>
             <span class="tag">TF-IDF</span>
@@ -331,18 +331,26 @@
               revocation, blocking, deletion, and role safeguards.
             </li>
             <li>
-              22 Prisma models, 9 SQL migrations, foreign-key/cascade rules,
+              31 Prisma models, 13 SQL migrations, foreign-key/cascade rules,
               partial unique indexes, and PostgreSQL ownership triggers.
             </li>
           </ul>
         </section>
 
         <section class="case-section">
+          <h2>Current Engineering Snapshot</h2>
+          <ul>
+            <li><strong>Backend surface:</strong> Node.js 26 / Express 5 with 21 route modules, PostgreSQL through Prisma 7, 31 data models and 13 SQL migrations.</li>
+            <li><strong>Cross-client architecture:</strong> React 19 web dashboard, Expo 58 / React Native 0.88 mobile client, and Chrome Manifest V3 extension all use the same REST backend.</li>
+            <li><strong>Session security:</strong> short-lived access JWTs plus rotating, hashed refresh tokens; database-backed User/Admin authorization and account-state checks.</li>
+            <li><strong>Matching:</strong> deterministic TF-IDF similarity plus weighted skill overlap, with tracked outcomes feeding the learning/analytics workflow.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
           <h2>Verification</h2>
           <p>
-            The repository documents <strong>532 automated tests</strong>: 311
-            server tests, 54 web-client tests, 92 browser-extension tests, and
-            75 mobile tests. Verification covers authentication and
+            The current repository summary documents <strong>648 automated tests</strong>: 381 server tests (353 offline-pass tests and 28 PostgreSQL/Chromium-gated tests), 84 web-client tests, 99 browser-extension tests, and 84 mobile tests. Verification covers authentication and
             authorization, multi-user isolation, account lifecycle behavior,
             PostgreSQL migrations and constraints, extension extraction, resume
             tailoring, Gmail behavior, client builds/type checks, and queue
@@ -361,11 +369,11 @@
           <h2>Current Scope</h2>
           <div class="metrics-grid">
             <div class="metric-box">
-              <span class="metric-num">22</span>
+              <span class="metric-num">31</span>
               <div class="metric-label">Prisma Models</div>
             </div>
             <div class="metric-box">
-              <span class="metric-num">9</span>
+              <span class="metric-num">13</span>
               <div class="metric-label">SQL Migrations</div>
             </div>
             <div class="metric-box">
@@ -373,7 +381,7 @@
               <div class="metric-label">Worker Responsibilities</div>
             </div>
             <div class="metric-box">
-              <span class="metric-num">532</span>
+              <span class="metric-num">648</span>
               <div class="metric-label">Automated Tests</div>
             </div>
           </div>
