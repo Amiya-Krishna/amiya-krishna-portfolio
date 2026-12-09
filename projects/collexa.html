@@ -297,11 +297,23 @@
         </section>
 
         <section class="case-section">
+          <h2>Engineering Decisions &amp; Trade-offs</h2>
+          <ul>
+            <li><strong>Decision support stays explainable:</strong> recommendations use configurable rank, affordability and placement weights rather than an opaque model; each factor contributes to a composite score.</li>
+            <li><strong>Filter close to the data:</strong> search, filtering, sorting and pagination are handled server-side, with indexed lookup fields to avoid shipping the full college dataset to the browser.</li>
+            <li><strong>Protect session credentials:</strong> bcrypt password hashing and HTTP-only JWT cookies are checked by middleware before protected route handlers run.</li>
+            <li><strong>Keep AI credentials server-side:</strong> the Groq integration is exposed through a backend proxy; provider keys are not shipped to the client.</li>
+            <li><strong>Preserve relational integrity:</strong> unique saved-college constraints and cascade-safe child-record deletion prevent duplicate saves and orphaned Course/Review rows.</li>
+          </ul>
+          <p>The repository describes a seeded dataset of <strong>1,000+ college records</strong>; this is a project dataset, not a claim of a live government admissions feed.</p>
+        </section>
+
+        <section class="case-section">
           <h2>Results / Impact</h2>
           <div class="metrics-grid">
             <div class="metric-box">
-              <span class="metric-num">14</span>
-              <div class="metric-label">API Routes</div>
+              <span class="metric-num">1,000+</span>
+              <div class="metric-label">Seeded College Records</div>
             </div>
             <div class="metric-box">
               <span class="metric-num">6</span>
