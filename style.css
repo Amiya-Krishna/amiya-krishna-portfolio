@@ -1694,3 +1694,55 @@ body::after {
   font-size: 0.95rem;
   color: var(--text-muted);
 }
+
+/* ── Premium portfolio refinement ── */
+:root {
+  --premium-border: rgba(148, 163, 184, .18);
+}
+html { scroll-behavior: smooth; }
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+nav {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--premium-border);
+}
+.nav-logo { letter-spacing: .12em; }
+.hero-inner { gap: clamp(2rem, 5vw, 5rem); }
+.hero-name { letter-spacing: -.055em; }
+.hero-desc, .about-body, .proj-pitch p {
+  line-height: 1.8;
+}
+.hero-terminal, .resume-card, .mini-card, .ach-card,
+.proj-card, .skill-category, .depth-card, .dsa-card,
+.blog-card, .contact-card, .learning-card {
+  border: 1px solid var(--premium-border);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .16);
+  transition: transform .28s ease, border-color .28s ease,
+              box-shadow .28s ease;
+}
+.proj-card:hover, .mini-card:hover, .ach-card:hover,
+.skill-category:hover, .depth-card:hover, .contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, .42);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+}
+.proj-thumb { overflow: hidden; }
+.proj-thumb img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.proj-card:hover .proj-thumb img { transform: scale(1.045); }
+.btn, .proj-cta, .icon-btn, .theme-btn { transition: all .22s ease; }
+:focus-visible {
+  outline: 2px solid var(--cyan, #22d3ee);
+  outline-offset: 4px;
+}
+::selection { background: rgba(34, 211, 238, .28); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
