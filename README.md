@@ -29,11 +29,12 @@ I'm a B.Tech (CSE, 3rd year) student focused on backend engineering — relation
 
 ## 🛠 Built With
 
-Plain, dependency-free front end — no framework, no build step:
+Plain, dependency-free front end — no framework, no build step. The portfolio's skills and featured case studies are maintained against the existing GitHub repositories; the featured project set is intentionally preserved:
 
 - **HTML5 / CSS3** — custom design system using CSS variables for theming
 - **Vanilla JavaScript** — scroll reveal (IntersectionObserver), typing effect, project modal logic, theme toggle, WhatsApp link builder
 - **Google Fonts** — Space Grotesk, Orbitron, JetBrains Mono
+- **Engineering coverage represented in the featured repositories** — Node.js/Express, React/Next.js/TypeScript, Python/FastAPI, PostgreSQL/Prisma, MongoDB/Mongoose, Redis/BullMQ/Celery, Docker, pgvector, hybrid retrieval, automated testing and CI
 
 ---
 
